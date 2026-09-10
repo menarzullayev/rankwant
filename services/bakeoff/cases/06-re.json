@@ -1,7 +1,7 @@
 {
   "id": "06-re",
-  "title": "Runtime error",
-  "measures": "RE aniqlanadimi",
+  "title": "Runtime error — signal (segfault)",
+  "measures": "signal bilan o'lgan dastur ajratiladimi",
   "language": {
     "code": "cpp23",
     "compile": [
@@ -31,7 +31,10 @@
       "expected": ""
     }
   ],
-  "expect_verdict": "RE",
-  "must_hold": [],
+  "expect_verdict": "RE_SIGNAL",
+  "must_hold": [
+    "nullptr dereference SIGSEGV beradi → 128+11",
+    "RE_EXIT emas: dastur o'zi chiqmadi, o'ldirildi"
+  ],
   "mode": "acm"
 }
