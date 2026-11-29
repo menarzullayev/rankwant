@@ -991,7 +991,7 @@ new dependency cannot make this document quietly false.
 | `pydantic-core` | 2.50.4 | runtime | MIT |
 | `python-dateutil` | 2.9.0.post0 | runtime | Dual License |
 | `pyyaml` | 6.0.3 | runtime | MIT |
-| `redis` | 8.1.0 | runtime | MIT |
+| `redis` | 8.2.0 | runtime | MIT |
 | `referencing` | 0.37.0 | runtime | MIT |
 | `rpds-py` | 2026.9.1 | runtime | MIT |
 | `s3transfer` | 0.19.3 | runtime | Apache License 2.0 |
@@ -1097,7 +1097,7 @@ new dependency cannot make this document quietly false.
 | `pytest-xdist` | 3.8.0 | dev | MIT |
 | `python-dateutil` | 2.9.0.post0 | dev | Dual License |
 | `pyyaml` | 6.0.3 | dev | MIT |
-| `redis` | 8.1.0 | dev | MIT |
+| `redis` | 8.2.0 | dev | MIT |
 | `referencing` | 0.37.0 | dev | MIT |
 | `requests` | 2.34.2 | dev | Apache-2.0 |
 | `rich` | 15.0.0 | dev | MIT |
