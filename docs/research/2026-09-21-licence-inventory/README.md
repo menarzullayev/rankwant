@@ -1101,7 +1101,7 @@ new dependency cannot make this document quietly false.
 | `requests` | 2.34.2 | dev | Apache-2.0 |
 | `rich` | 15.0.0 | dev | MIT |
 | `rpds-py` | 2026.9.1 | dev | MIT |
-| `ruff` | 0.17.5 | dev | MIT |
+| `ruff` | 0.17.6 | dev | MIT |
 | `s3transfer` | 0.19.3 | dev | Apache License 2.0 |
 | `segno` | 1.6.6 | dev | BSD License |
 | `six` | 1.17.0 | dev | MIT |
