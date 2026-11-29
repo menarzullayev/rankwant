@@ -51,21 +51,27 @@ python tools/licence_inventory.py --check    # drift only, offline, CI-safe
 
 | Ecosystem | Packages | runtime | dev | classified | needs review | UNKNOWN |
 |---|---|---|---|---|---|---|
-| `go/judge-go` | 21 | 21 | 0 | 21 | 0 | 0 |
+| `go/judge-go` | 21 | 21 | 0 | 20 | 0 | 1 |
 | `node/e2e` | 3 | 0 | 3 | 3 | 0 | 0 |
 | `node/web` | 705 | 221 | 484 | 699 | 2 | 4 |
 | `python/api` | 62 | 62 | 0 | 61 | 1 | 0 |
 | `python/api-dev` | 108 | 0 | 108 | 107 | 1 | 0 |
 | `python/judge-py` | 14 | 14 | 0 | 14 | 0 | 0 |
-| **total** | **913** | | | **905** | **4** | **4** |
+| **total** | **913** | | | **904** | **4** | **5** |
 
-Copyleft: **0 strong**, **38 weak**. Needs a human eye: **4**. UNKNOWN: **4**.
+Copyleft: **0 strong**, **38 weak**. Needs a human eye: **4**. UNKNOWN: **5**.
 
 ## 4. Licences that could not be determined
 
 These are **not** clean — they are unknown. A lawyer reviewing this
 document must treat them as open, and the cheapest way to close them is
 listed under each group.
+
+**`go/judge-go` — 1 package(s)**
+
+| Package | Version | Scope | Licence |
+|---|---|---|---|
+| `github.com/redis/go-redis/v9` | v9.24.0 | direct | **UNKNOWN** |
 
 **`node/web` — 4 package(s)**
 
@@ -213,7 +219,7 @@ new dependency cannot make this document quietly false.
 | `github.com/minio/md5-simd` | v1.1.2 | indirect | Apache-2.0 |
 | `github.com/minio/minio-go/v7` | v7.4.1 | direct | Apache-2.0 |
 | `github.com/philhofer/fwd` | v1.2.1 | indirect | MIT |
-| `github.com/redis/go-redis/v9` | v9.23.0 | direct | BSD-2-Clause |
+| `github.com/redis/go-redis/v9` | v9.24.0 | direct | **UNKNOWN** |
 | `github.com/rs/xid` | v1.6.0 | indirect | MIT |
 | `github.com/tinylib/msgp` | v1.6.5 | indirect | MIT |
 | `github.com/zeebo/xxh3` | v1.1.0 | indirect | BSD-2-Clause |

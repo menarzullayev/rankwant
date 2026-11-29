@@ -9,7 +9,7 @@ go/judge-go	github.com/minio/crc64nvme	v1.1.1	indirect	Apache-2.0
 go/judge-go	github.com/minio/md5-simd	v1.1.2	indirect	Apache-2.0
 go/judge-go	github.com/minio/minio-go/v7	v7.4.1	direct	Apache-2.0
 go/judge-go	github.com/philhofer/fwd	v1.2.1	indirect	MIT
-go/judge-go	github.com/redis/go-redis/v9	v9.23.0	direct	BSD-2-Clause
+go/judge-go	github.com/redis/go-redis/v9	v9.24.0	direct	UNKNOWN
 go/judge-go	github.com/rs/xid	v1.6.0	indirect	MIT
 go/judge-go	github.com/tinylib/msgp	v1.6.5	indirect	MIT
 go/judge-go	github.com/zeebo/xxh3	v1.1.0	indirect	BSD-2-Clause
