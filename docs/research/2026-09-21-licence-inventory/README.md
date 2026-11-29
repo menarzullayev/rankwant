@@ -156,7 +156,7 @@ attach obligations to distribution. Strong copyleft first.
 | `psycopg-binary` | 3.3.9 | runtime | LGPL-3.0-only |
 | `certifi` | 2026.10.23 | dev | MPL-2.0 |
 | `fpdf2` | 2.9.0 | dev | LGPL-3.0-only |
-| `hypothesis` | 6.170.15 | dev | MPL-2.0 |
+| `hypothesis` | 6.170.24 | dev | MPL-2.0 |
 | `pathspec` | 1.1.1 | dev | Mozilla Public License 2.0 (MPL 2.0) |
 | `psycopg` | 3.3.9 | dev | LGPL-3.0-only |
 | `psycopg-binary` | 3.3.9 | dev | LGPL-3.0-only |
@@ -1056,7 +1056,7 @@ new dependency cannot make this document quietly false.
 | `h11` | 0.16.0 | dev | MIT |
 | `httpcore2` | 2.16.0 | dev | BSD-3-Clause |
 | `httpx2` | 2.16.0 | dev | BSD-3-Clause |
-| `hypothesis` | 6.170.15 | dev | MPL-2.0 |
+| `hypothesis` | 6.170.24 | dev | MPL-2.0 |
 | `idna` | 3.20 | dev | BSD-3-Clause |
 | `inflection` | 0.5.1 | dev | MIT |
 | `iniconfig` | 2.3.1 | dev | MIT |

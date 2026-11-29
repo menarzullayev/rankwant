@@ -832,7 +832,7 @@ python/api-dev	gunicorn	27.0.1	dev	MIT
 python/api-dev	h11	0.16.0	dev	MIT
 python/api-dev	httpcore2	2.16.0	dev	BSD-3-Clause
 python/api-dev	httpx2	2.16.0	dev	BSD-3-Clause
-python/api-dev	hypothesis	6.170.15	dev	MPL-2.0
+python/api-dev	hypothesis	6.170.24	dev	MPL-2.0
 python/api-dev	idna	3.20	dev	BSD-3-Clause
 python/api-dev	inflection	0.5.1	dev	MIT
 python/api-dev	iniconfig	2.3.1	dev	MIT
