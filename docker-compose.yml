@@ -35,14 +35,14 @@ x-logging: &default-logging
 services:
   postgres:
     logging: *default-logging
-    image: postgres:16
+    image: postgres:18
     command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements"]
     environment:
       POSTGRES_DB: rankwant
       POSTGRES_USER: rankwant
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev}
     ports: ['5432:5432']
-    volumes: ['pgdata:/var/lib/postgresql/data']
+    volumes: ['pgdata18:/var/lib/postgresql']
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U rankwant']
       interval: 10s
@@ -51,6 +51,7 @@ services:
   redis:
     logging: *default-logging
     image: redis:8
+    volumes: ['redisdata:/data']
     # Host portini almashtirish mumkin: REDIS_PORT=6380 docker compose up -d redis
     ports: ['${REDIS_PORT:-6379}:6379']
     healthcheck:
@@ -532,5 +533,6 @@ networks:
     internal: true
 
 volumes:
-  pgdata:
+  pgdata18:
+  redisdata:
   miniodata:

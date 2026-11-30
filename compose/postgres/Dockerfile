@@ -1,4 +1,4 @@
-# The official PostgreSQL 16 image with two changes:
+# The official PostgreSQL 18 image with two changes:
 #
 #   1. pending Debian updates are applied;
 #   2. `gosu` is removed and the server starts as `postgres` directly.
@@ -13,13 +13,13 @@
 # so a file deleted in a later layer still counts (measured on 2026-11-14).
 # A flat copy drops the base image's configuration, which is why ENV,
 # VOLUME, EXPOSE, STOPSIGNAL, ENTRYPOINT and CMD are restated below — the
-# values are the official image's own (`docker image inspect postgres:16`).
+# values are the official image's own (`docker image inspect postgres:18`).
 #
 # Running as `postgres` means the entrypoint cannot chown a data directory
 # it does not own. A named volume is fine: an empty one takes the owner of
 # the image's directory, and an existing one was written by the same uid
 # (999). A bind mount owned by someone else would not start.
-FROM postgres:16 AS official
+FROM postgres:18 AS official
 
 RUN apt-get update \
  && apt-get upgrade -y \
@@ -28,11 +28,11 @@ RUN apt-get update \
 
 FROM scratch
 COPY --from=official / /
-ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin \
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin \
     LANG=en_US.utf8 \
-    PG_MAJOR=16 \
-    PGDATA=/var/lib/postgresql/data
-VOLUME /var/lib/postgresql/data
+    PG_MAJOR=18 \
+    PGDATA=/var/lib/postgresql/18/docker
+VOLUME /var/lib/postgresql
 EXPOSE 5432
 STOPSIGNAL SIGINT
 USER postgres
