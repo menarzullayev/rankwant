@@ -5,9 +5,13 @@ python -m unittest discover -s services/tts
 
 from __future__ import annotations
 
+import json
+import socket
 import sys
 import tempfile
+import threading
 import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
 
@@ -65,9 +69,46 @@ class Readiness(unittest.TestCase):
         # The cheap checks pass, but the server dies while loading.
         server = self.root / "dies.py"
         server.write_text("raise SystemExit(1)", encoding="utf-8")
-        with mock.patch.object(supervisor, "SERVER", server):
+        with (
+            mock.patch.object(supervisor, "SERVER", server),
+            mock.patch.object(supervisor, "port_taken", return_value=False),
+        ):
             self.assertEqual(self.voice.start(), "start_failed")
         self.assertEqual(self.voice.not_ready(), "start_failed")
+
+    def test_foreign_server_on_the_child_port(self) -> None:
+        with (
+            socket.create_server(("127.0.0.1", 0)) as other,
+            mock.patch.object(supervisor, "CHILD_PORT", other.getsockname()[1]),
+            mock.patch.object(supervisor.subprocess, "Popen") as popen,
+        ):
+            self.assertEqual(self.voice.start(), "port_taken")
+        popen.assert_not_called()
+        self.assertEqual(self.voice.not_ready(), "port_taken")
+
+    def test_ready_only_with_our_token(self) -> None:
+        answer = {"ready": True, "token": "theirs"}
+
+        class Health(BaseHTTPRequestHandler):
+            def do_GET(self) -> None:
+                body = json.dumps(answer).encode()
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, fmt: str, *args: object) -> None:
+                pass
+
+        other = ThreadingHTTPServer(("127.0.0.1", 0), Health)
+        self.addCleanup(other.server_close)
+        self.addCleanup(other.shutdown)
+        threading.Thread(target=other.serve_forever, daemon=True).start()
+        self.voice.token = "ours"
+        with mock.patch.object(supervisor, "CHILD", f"http://127.0.0.1:{other.server_port}"):
+            self.assertFalse(self.voice._ready())
+            answer["token"] = "ours"
+            self.assertTrue(self.voice._ready())
 
 
 if __name__ == "__main__":

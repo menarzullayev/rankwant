@@ -37,7 +37,8 @@ services\tts\run.cmd
 "loaded": false, "free_commit_gb": 12.9}`, without loading the model; `loaded` says whether the server is up.
 `ready` is false, and `reason` says why, when a start could not work: `no_reference_wav`, `no_model_files`,
 `no_ffmpeg`, `no_interpreter`, `no_torch`, `low_memory` (the limit below, while the server is down), or
-`start_failed` — the last start failed; it stays until a start succeeds (requests keep trying).
+`start_failed` — the last start failed, or `port_taken` — something else already listens on the server's
+port (8371); either stays until a start succeeds (requests keep trying).
 
 The model name carries the voice
 (`TTS_VOICE`, default `fleurs`); it must equal the API's `TTS_MODEL`, or the worker refuses the audio
