@@ -21,6 +21,7 @@ Environment:
     TTS_EMOTION        Navoiy's instruction set entry (default «xotirjam»)
     TTS_VOICE          the voice's short name, in the model name (default «fleurs»)
     TTS_PORT           default 8370
+    TTS_START_TOKEN    set by the supervisor; `/health` echoes it
 """
 
 from __future__ import annotations
@@ -160,7 +161,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         if self.path == "/health":
-            self._json(200, {"model": MODEL_NAME, "ready": bool(_model)})
+            self._json(
+                200,
+                {
+                    "model": MODEL_NAME,
+                    "ready": bool(_model),
+                    # How the supervisor tells its own child from another listener.
+                    "token": os.environ.get("TTS_START_TOKEN", ""),
+                },
+            )
         else:
             self._json(404, {"error": "not_found"})
 

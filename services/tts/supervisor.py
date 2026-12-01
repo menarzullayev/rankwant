@@ -26,7 +26,9 @@ from __future__ import annotations
 import ctypes
 import json
 import os
+import secrets
 import shutil
+import socket
 import subprocess
 import sys
 import threading
@@ -107,6 +109,14 @@ def blocker() -> str | None:
     return None if found.returncode == 0 else "no_torch"
 
 
+def port_taken(port: int) -> bool:
+    try:
+        socket.create_connection(("127.0.0.1", port), timeout=1).close()
+    except OSError:
+        return False
+    return True
+
+
 def log(message: str) -> None:
     print(time.strftime("%Y-%m-%d %H:%M:%S"), "supervisor:", message, flush=True)
 
@@ -182,6 +192,7 @@ class Voice:
         self.lock = threading.Lock()
         self.process: subprocess.Popen[bytes] | None = None
         self.last_used = 0.0
+        self.token = ""
         #: Set while the last start failed: what the cheap checks cannot see.
         self.failed: str | None = None
 
@@ -202,7 +213,10 @@ class Voice:
     def _ready(self) -> bool:
         try:
             with urllib.request.urlopen(CHILD + "/health", timeout=2) as response:
-                return bool(json.loads(response.read()).get("ready"))
+                health = json.loads(response.read())
+                # Only our child knows the token. Not its PID: a venv's python.exe
+                # is a launcher, so the server runs under another one.
+                return bool(health.get("ready")) and health.get("token") == self.token
         except (urllib.error.URLError, OSError, ValueError):
             return False
 
@@ -214,7 +228,13 @@ class Voice:
         if free is not None and free < START_FREE_GB:
             log(f"not starting: {free:.1f} GB of commit free, {START_FREE_GB} needed")
             return "low_memory"
-        env = dict(os.environ, TTS_PORT=str(CHILD_PORT))
+        if port_taken(CHILD_PORT):
+            # Another server there would get our requests; do not load 8 GB beside it.
+            log(f"not starting: something already listens on {CHILD_PORT}")
+            self.failed = "port_taken"
+            return self.failed
+        self.token = secrets.token_hex(16)
+        env = dict(os.environ, TTS_PORT=str(CHILD_PORT), TTS_START_TOKEN=self.token)
         log(f"starting the voice ({free if free is not None else '?'} GB of commit free)")
         try:
             self.process = subprocess.Popen([PYTHON, "-u", str(SERVER)], env=env)
