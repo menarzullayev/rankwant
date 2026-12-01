@@ -1,6 +1,6 @@
 """The voice of problem statements (ADR-0064, phase 2): Navoiy on the host GPU.
 
-Runs on the host with the Navoiy venv (`video-lab/tts/navoiy/.venv`: Python
+Runs on the host with the Navoiy venv (`<NAVOIY_ROOT>/.venv`: Python
 3.10, torch 2.3.1+cu121), not in a container: that venv is the one the
 2026-11-12 measurement ran in (RTF 0.84 on the RTX 2080 Ti), and a CUDA
 image with the CosyVoice stack would add several GB to Docker's disk
@@ -35,8 +35,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(os.environ.get("NAVOIY_ROOT", "D:/Linux/Web_Projects/video-lab/tts/navoiy"))
-REFERENCE = Path(os.environ.get("TTS_REFERENCE_WAV", ""))
+ROOT = Path(os.environ.get("NAVOIY_ROOT", "E:/media/studio/tools/tts/navoiy"))
+REFERENCE = Path(
+    os.environ.get(
+        "TTS_REFERENCE_WAV",
+        "E:/media/studio/projects/video-lab/tts/benchmark/refs/common.wav",
+    )
+)
 EMOTION = os.environ.get("TTS_EMOTION", "xotirjam")
 #: The cloned voice's short name. It is part of the model name the API names
 #: audio files with (`TTS_MODEL`), so another voice gets new files.
