@@ -1,6 +1,6 @@
 # Statements read aloud — the voice service (ADR-0064, phase 2)
 
-`server.py` runs **on the host**, with the Navoiy venv (`video-lab/tts/navoiy/.venv`: Python 3.10,
+`server.py` runs **on the host**, with the Navoiy venv (`<NAVOIY_ROOT>\.venv`: Python 3.10,
 torch 2.3.1+cu121, the RTX 2080 Ti). It loads CosyVoice2-0.5B and the Navoiy checkpoint once and answers
 `POST /synthesize {"text": ...}` with MP3 (48 kbit/s, mono).
 
@@ -16,15 +16,30 @@ CosyVoice stack would add several GB to Docker's disk (`docker_data.vhdx`, 2026-
 ## Run
 
 `run.cmd` sets the paths (the Navoiy venv, the FLEURS reference voice — CC-BY 4.0) and starts the
-supervisor; its output and the server's go to `.handoff/voice.log` in the main checkout, kept to one 5 MB
+supervisor. The user variables `NAVOIY_ROOT` and `TTS_REFERENCE_WAV` override the defaults:
+
+| Variable | Default |
+| --- | --- |
+| `NAVOIY_ROOT` | `E:\media\studio\tools\tts\navoiy` |
+| `TTS_REFERENCE_WAV` | `E:\media\studio\projects\video-lab\tts\benchmark\refs\common.wav` |
+
+On this host `navoiy\.venv` is a stub: its `Lib\site-packages\_navoiy_env.pth` points to the packages in
+`E:\ai\envs\navoiy-tts`. Without that file the interpreter finds no `torch`.
+
+The supervisor's output and the server's go to `.handoff/voice.log` in the main checkout, kept to one 5 MB
 generation:
 
 ```powershell
 services\tts\run.cmd
 ```
 
-`GET http://127.0.0.1:8370/health` → `{"model": "navoiy-xotirjam-fleurs", "ready": true, "loaded": false,
-"free_commit_gb": 12.9}` at once; `loaded` says whether the server is up. The model name carries the voice
+`GET http://127.0.0.1:8370/health` → `{"model": "navoiy-xotirjam-fleurs", "ready": true, "reason": null,
+"loaded": false, "free_commit_gb": 12.9}`, without loading the model; `loaded` says whether the server is up.
+`ready` is false, and `reason` says why, when a start could not work: `no_reference_wav`, `no_model_files`,
+`no_ffmpeg`, `no_interpreter`, `no_torch`, `low_memory` (the limit below, while the server is down), or
+`start_failed` — the last start failed; it stays until a start succeeds (requests keep trying).
+
+The model name carries the voice
 (`TTS_VOICE`, default `fleurs`); it must equal the API's `TTS_MODEL`, or the worker refuses the audio
 (`model_mismatch`) instead of filing it under the wrong name.
 
