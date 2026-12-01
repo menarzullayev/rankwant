@@ -26,6 +26,7 @@ from __future__ import annotations
 import ctypes
 import json
 import os
+import shutil
 import subprocess
 import sys
 import threading
@@ -35,6 +36,9 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+
+# Standard library only at its top level: torch is imported inside `server.load()`.
+from server import REFERENCE, ROOT
 
 HERE = Path(__file__).resolve().parent
 PORT = int(os.environ.get("TTS_PORT", "8370"))
@@ -75,6 +79,32 @@ def free_commit_gb() -> float | None:
     if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
         return None
     return status.ullAvailPageFile / 2**30
+
+
+#: What `server.load()` reads, under `NAVOIY_ROOT`.
+MODEL_FILES = (
+    "CosyVoice",
+    "CosyVoice2-0.5B",
+    "navoiy-tts/emotions_40h.json",
+    "navoiy-tts/emotion_600h_joint.pt",
+)
+FIND_TORCH = "import importlib.util, sys; sys.exit(importlib.util.find_spec('torch') is None)"
+
+
+def blocker() -> str | None:
+    """Why the server could not start, as far as that shows without loading it."""
+    if not REFERENCE.is_file():
+        return "no_reference_wav"
+    if not all((ROOT / name).exists() for name in MODEL_FILES):
+        return "no_model_files"
+    if shutil.which("ffmpeg") is None:
+        return "no_ffmpeg"
+    # A fresh process: the server's interpreter, and a venv repaired since logon.
+    try:
+        found = subprocess.run([PYTHON, "-c", FIND_TORCH], capture_output=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return "no_interpreter"
+    return None if found.returncode == 0 else "no_torch"
 
 
 def log(message: str) -> None:
@@ -152,6 +182,19 @@ class Voice:
         self.lock = threading.Lock()
         self.process: subprocess.Popen[bytes] | None = None
         self.last_used = 0.0
+        #: Set while the last start failed: what the cheap checks cannot see.
+        self.failed: str | None = None
+
+    def not_ready(self) -> str | None:
+        """Why a request would get no audio right now, or None."""
+        if self.failed:
+            return self.failed
+        if self.running():
+            return None
+        free = free_commit_gb()
+        if free is not None and free < START_FREE_GB:
+            return "low_memory"
+        return blocker()
 
     def running(self) -> bool:
         return self.process is not None and self.process.poll() is None
@@ -173,20 +216,28 @@ class Voice:
             return "low_memory"
         env = dict(os.environ, TTS_PORT=str(CHILD_PORT))
         log(f"starting the voice ({free if free is not None else '?'} GB of commit free)")
-        self.process = subprocess.Popen([PYTHON, "-u", str(SERVER)], env=env)
+        try:
+            self.process = subprocess.Popen([PYTHON, "-u", str(SERVER)], env=env)
+        except OSError as exc:
+            log(f"the voice did not start: {exc}")
+            self.failed = "start_failed"
+            return self.failed
         die_with_us(self.process)
         deadline = time.monotonic() + LOAD_TIMEOUT_S
         while time.monotonic() < deadline:
             if self.process.poll() is not None:
                 log(f"the voice exited while loading (code {self.process.returncode})")
                 self.process = None
-                return "start_failed"
+                self.failed = "start_failed"
+                return self.failed
             if self._ready():
                 log("the voice is ready")
+                self.failed = None
                 return None
             time.sleep(1)
         self.stop("did not load in time")
-        return "start_failed"
+        self.failed = "start_failed"
+        return self.failed
 
     def stop(self, why: str) -> None:
         if self.process is None:
@@ -267,10 +318,12 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/health":
             self._send(404, {}, b"")
             return
+        reason = VOICE.not_ready()
         free = free_commit_gb()
         body = {
             "model": MODEL_NAME,
-            "ready": True,
+            "ready": reason is None,
+            "reason": reason,
             "loaded": VOICE.running(),
             "free_commit_gb": None if free is None else round(free, 1),
         }
