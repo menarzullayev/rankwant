@@ -108,7 +108,7 @@ httpcore2==2.16.0
     # via httpx2
 httpx2==2.16.0
     # via anthropic
-hypothesis==6.170.15
+hypothesis==6.170.24
     # via -r requirements-dev.txt
 idna==3.20
     # via
