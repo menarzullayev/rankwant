@@ -772,7 +772,7 @@ python/api	pydantic	2.14.3	runtime	MIT
 python/api	pydantic-core	2.50.4	runtime	MIT
 python/api	python-dateutil	2.9.0.post0	runtime	Dual License
 python/api	pyyaml	6.0.3	runtime	MIT
-python/api	redis	8.1.0	runtime	MIT
+python/api	redis	8.2.0	runtime	MIT
 python/api	referencing	0.37.0	runtime	MIT
 python/api	rpds-py	2026.9.1	runtime	MIT
 python/api	s3transfer	0.19.3	runtime	Apache License 2.0
@@ -873,7 +873,7 @@ python/api-dev	pytest-django	4.14.0	dev	pytest-django is released under the BSD 
 python/api-dev	pytest-xdist	3.8.0	dev	MIT
 python/api-dev	python-dateutil	2.9.0.post0	dev	Dual License
 python/api-dev	pyyaml	6.0.3	dev	MIT
-python/api-dev	redis	8.1.0	dev	MIT
+python/api-dev	redis	8.2.0	dev	MIT
 python/api-dev	referencing	0.37.0	dev	MIT
 python/api-dev	requests	2.34.2	dev	Apache-2.0
 python/api-dev	rich	15.0.0	dev	MIT
