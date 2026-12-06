@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/minio/minio-go/v7 v7.4.1
-	github.com/redis/go-redis/v9 v9.23.0
+	github.com/redis/go-redis/v9 v9.24.1
 )
 
 require (
