@@ -7,6 +7,6 @@ mypy>=2.4.1
 django-stubs[compatible-mypy]>=6.1.2
 djangorestframework-stubs>=3.18.2
 ruff==0.17.6
-hypothesis>=6.170.15
+hypothesis>=6.170.27
 factory-boy>=3.3.3
 pip-audit>=2.10.1
