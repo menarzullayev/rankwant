@@ -35,8 +35,8 @@
     "Tracked upstream: https://github.com/npm/cli/issues/4828"
   ],
   "optionalDependencies": {
-    "@img/sharp-linux-x64": "0.35.5",
-    "@next/swc-linux-x64-gnu": "16.4.6",
+    "@img/sharp-linux-x64": "0.35.6",
+    "@next/swc-linux-x64-gnu": "16.5.0",
     "@tailwindcss/oxide-linux-x64-gnu": "4.3.5",
     "@unrs/resolver-binding-linux-x64-gnu": "1.13.0"
   },
