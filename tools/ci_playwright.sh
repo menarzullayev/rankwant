@@ -11,7 +11,7 @@
 #      COMPOSE_PROJECT_NAME (for --network), HOST_REPO_ROOT
 set -euo pipefail
 
-src="${PLAYWRIGHT_SOURCE:-mcr.microsoft.com/playwright:v1.63.0-noble}"
+src="${PLAYWRIGHT_SOURCE:-mcr.microsoft.com/playwright:v1.66.1-noble}"
 tag="${src##*:}"
 repo_lc="$(printf '%s' "${GITHUB_REPOSITORY:-menarzullayev/rankwant}" | tr '[:upper:]' '[:lower:]')"
 mirror="ghcr.io/${repo_lc}/playwright:${tag}"
