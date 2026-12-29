@@ -5,7 +5,7 @@
 # ---------------
 # Measured 2026-09-24: a baseline captured on Windows produced a 3-4% pixel
 # diff on every page when re-run inside
-# `mcr.microsoft.com/playwright:v1.63.0-noble` -- while `maxDiffPixelRatio`
+# `mcr.microsoft.com/playwright:v1.66.1-noble` -- while `maxDiffPixelRatio`
 # is 0.01 (1%). The diff image shows the ENTIRE text in red, so the cause is
 # glyph antialiasing/hinting, not layout. The container ships ~50 fonts
 # (FreeSans, DejaVu...); the app asks for `Inter` and the platform stack, and

@@ -55,7 +55,7 @@ Baseline'larni yangilash (CI muhitida):
 MSYS_NO_PATHCONV=1 docker run --rm --network rankwant_default \
   -v "<repo>/tests/e2e:/e2e" -w /e2e \
   -e E2E_BASE_URL=http://host.docker.internal:3400 -e CI=1 \
-  mcr.microsoft.com/playwright:v1.63.0-noble \
+  mcr.microsoft.com/playwright:v1.66.1-noble \
   npx playwright test --project=visual --update-snapshots
 # keyin yangi PNG'larni PR ga qo'shing
 ```

@@ -251,7 +251,7 @@ resumes (five attempts on 2026-09-17 for the Playwright image E2E needs).
 against its digest and loads the result:
 
 ```bash
-python tools/fetch_image.py mcr.microsoft.com/playwright:v1.63.0-noble --load
+python tools/fetch_image.py mcr.microsoft.com/playwright:v1.66.1-noble --load
 ```
 
 It also handles registries that issue anonymous tokens (Docker Hub). Tested on
